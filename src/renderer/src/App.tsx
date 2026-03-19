@@ -1,11 +1,14 @@
 import { useTheme } from 'next-themes'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { NavigateFunction, useLocation, useNavigate, useRoutes } from 'react-router-dom'
 import OutboundModeSwitcher from '@renderer/components/sider/outbound-mode-switcher'
 import SysproxySwitcher from '@renderer/components/sider/sysproxy-switcher'
 import TunSwitcher from '@renderer/components/sider/tun-switcher'
+import ShellStatus from '@renderer/components/openclash/shell-status'
 import { Button, Divider } from '@heroui/react'
 import { IoSettings } from 'react-icons/io5'
+import { HiSquares2X2 } from 'react-icons/hi2'
+import { TbPlugConnected, TbRouteSquare2, TbSettingsCog, TbStack3, TbWorldShare } from 'react-icons/tb'
 import routes from '@renderer/routes'
 import {
   DndContext,
@@ -77,6 +80,17 @@ const App: React.FC = () => {
   navigate = useNavigate()
   const location = useLocation()
   const page = useRoutes(routes)
+  const primaryNav = useMemo(
+    () => [
+      { key: 'dashboard', path: '/dashboard', label: t('openclash.nav.dashboard'), icon: HiSquares2X2 },
+      { key: 'profiles', path: '/profiles', label: t('openclash.nav.profiles'), icon: TbStack3 },
+      { key: 'proxies', path: '/proxies', label: t('openclash.nav.proxies'), icon: TbPlugConnected },
+      { key: 'rules', path: '/rules', label: t('openclash.nav.rules'), icon: TbRouteSquare2 },
+      { key: 'substore', path: '/substore', label: t('openclash.nav.subscriptions'), icon: TbWorldShare },
+      { key: 'settings', path: '/settings', label: t('openclash.nav.settings'), icon: TbSettingsCog }
+    ],
+    [t]
+  )
 
   const setTitlebar = useCallback((): void => {
     if (!useWindowFrame && platform !== 'darwin') {
@@ -199,12 +213,33 @@ const App: React.FC = () => {
       className={`w-full h-screen flex ${resizing ? 'cursor-ew-resize' : ''}`}
     >
       {siderWidthValue === narrowWidth ? (
-        <div style={{ width: `${narrowWidth}px` }} className="side h-full">
+        <div style={{ width: `${narrowWidth}px` }} className="side h-full oc-sidebar-shell">
           <div className="app-drag flex justify-center items-center z-40 bg-transparent h-[49px]">
             {platform !== 'darwin' && (
               <MihomoIcon className="h-[32px] leading-[32px] text-lg mx-px" />
             )}
             <UpdaterButton iconOnly={true} />
+          </div>
+          <div className="px-2 pb-2">
+            <div className="flex flex-col gap-2">
+              {primaryNav.map((item) => {
+                const Icon = item.icon
+                const active = location.pathname === item.path
+                return (
+                  <Button
+                    key={item.key}
+                    size="sm"
+                    className="app-nodrag"
+                    isIconOnly
+                    color={active ? 'primary' : 'default'}
+                    variant={active ? 'solid' : 'light'}
+                    onPress={() => navigate(item.path)}
+                  >
+                    <Icon className="text-[18px]" />
+                  </Button>
+                )
+              })}
+            </div>
           </div>
           <div className="h-[calc(100%-110px)] overflow-y-auto no-scrollbar">
             <div className="h-full w-full flex flex-col gap-2">
@@ -233,37 +268,75 @@ const App: React.FC = () => {
       ) : (
         <div
           style={{ width: `${siderWidthValue}px` }}
-          className="side h-full overflow-y-auto no-scrollbar"
+          className="side h-full overflow-y-auto no-scrollbar oc-sidebar-shell"
         >
-          <div className="app-drag sticky top-0 z-40 backdrop-blur bg-transparent h-[49px]">
+          <div className="app-drag sticky top-0 z-40 backdrop-blur bg-transparent">
             <div
-              className={`flex justify-between p-2 ${!useWindowFrame && platform === 'darwin' ? 'ml-[60px]' : ''}`}
+              className={`flex justify-between px-4 pt-4 pb-3 ${!useWindowFrame && platform === 'darwin' ? 'ml-[60px]' : ''}`}
             >
-              <div className="flex ml-1">
+              <div className="flex ml-1 items-center gap-3">
                 <MihomoIcon className="h-[32px] leading-[32px] text-lg mx-px" />
-                <h3 className="text-lg font-bold leading-[32px]">Clash Party</h3>
+                <div>
+                  <h3 className="oc-brand-title">OpenClash</h3>
+                  <p className="oc-brand-subtitle">{t('openclash.shell.subtitle')}</p>
+                </div>
               </div>
-              <UpdaterButton />
-              <Button
-                size="sm"
-                className="app-nodrag"
-                isIconOnly
-                color={location.pathname.includes('/settings') ? 'primary' : 'default'}
-                variant={location.pathname.includes('/settings') ? 'solid' : 'light'}
-                onPress={() => {
-                  navigate('/settings')
-                }}
-              >
-                <IoSettings className="text-[20px]" />
-              </Button>
+              <div className="flex gap-2">
+                <UpdaterButton />
+                <Button
+                  size="sm"
+                  className="app-nodrag"
+                  isIconOnly
+                  color={location.pathname.includes('/settings') ? 'primary' : 'default'}
+                  variant={location.pathname.includes('/settings') ? 'solid' : 'light'}
+                  onPress={() => {
+                    navigate('/settings')
+                  }}
+                >
+                  <IoSettings className="text-[20px]" />
+                </Button>
+              </div>
             </div>
           </div>
-          <div className="mt-2 mx-2">
+          <div className="px-4 pb-3">
+            <div className="pb-2">
+              <div className="oc-sidebar-caption">{t('openclash.shell.workspace')}</div>
+            </div>
+            <div className="oc-nav-list">
+              {primaryNav.map((item) => {
+                const Icon = item.icon
+                const active = location.pathname === item.path
+                return (
+                  <button
+                    key={item.key}
+                    className={`oc-nav-item ${active ? 'is-active' : ''}`}
+                    onClick={() => navigate(item.path)}
+                  >
+                    <span className="oc-nav-item-label">
+                      <Icon className="text-[18px]" />
+                      {item.label}
+                    </span>
+                    {active ? <span className="oc-nav-pill">{t('openclash.nav.current')}</span> : null}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+          <div className="px-4 pt-1">
+            <div className="oc-sidebar-caption">{t('openclash.shell.runtime')}</div>
+          </div>
+          <div className="mx-4 mt-2">
+            <ShellStatus />
+          </div>
+          <div className="mt-3 mx-4">
             <OutboundModeSwitcher />
+          </div>
+          <div className="px-4 pt-4">
+            <div className="oc-sidebar-caption">{t('openclash.shell.liveModules')}</div>
           </div>
           <div style={{ overflowX: 'clip' }}>
             <DndContext sensors={sensors} collisionDetection={closestCorners} onDragEnd={onDragEnd}>
-              <div className="grid grid-cols-2 gap-2 m-2">
+              <div className="grid grid-cols-2 gap-2 m-4 mt-2">
                 <SortableContext items={order}>
                   {order.map((key: string) => {
                     const Component = componentMap[key]
@@ -294,7 +367,7 @@ const App: React.FC = () => {
       <Divider orientation="vertical" />
       <div
         style={{ width: `calc(100% - ${siderWidthValue + 1}px)` }}
-        className="main grow h-full overflow-y-auto"
+        className="main grow h-full overflow-y-auto oc-main-shell"
       >
         {page}
       </div>

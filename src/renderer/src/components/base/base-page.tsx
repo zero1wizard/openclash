@@ -45,10 +45,10 @@ const BasePage = forwardRef<HTMLDivElement, Props>((props, ref) => {
 
   return (
     <div ref={contentRef} className="w-full h-full">
-      <div className="sticky top-0 z-40 h-[49px] w-full bg-background">
-        <div className="app-drag p-2 flex justify-between h-[48px]">
-          <div className="title h-full text-lg leading-[32px]">{props.title}</div>
-          <div style={{ marginRight: overlayWidth }} className="header flex gap-1 h-full">
+      <div className="sticky top-0 z-40 oc-page-header">
+        <div className="app-drag px-5 py-3 flex justify-between items-center min-h-[72px]">
+          <div className="title oc-page-header-title">{props.title}</div>
+          <div style={{ marginRight: overlayWidth }} className="header flex gap-2 h-full">
             {props.header}
             <Button
               size="sm"
@@ -71,10 +71,11 @@ const BasePage = forwardRef<HTMLDivElement, Props>((props, ref) => {
             />
           </div>
         </div>
-
         <Divider />
       </div>
-      <div className="content h-[calc(100vh-49px)] overflow-y-auto custom-scrollbar">
+      <div
+        className={`content h-[calc(100vh-73px)] overflow-y-auto custom-scrollbar ${props.contentClassName || ''}`}
+      >
         {props.children}
       </div>
     </div>

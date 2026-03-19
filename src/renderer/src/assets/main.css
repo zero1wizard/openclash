@@ -6,8 +6,7 @@
 
 @theme {
   --default-font-family:
-    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
-    'Open Sans', 'Helvetica Neue', sans-serif;
+    'Avenir Next', 'Segoe UI Variable', 'SF Pro Display', 'PingFang SC', sans-serif;
 }
 
 @font-face {
@@ -185,6 +184,450 @@
 .toast-progress {
   animation: progress-shrink linear forwards;
   width: 100%;
+}
+
+:root {
+  --oc-bg: 210 33% 98%;
+  --oc-bg-elevated: 0 0% 100%;
+  --oc-bg-panel: 204 43% 96%;
+  --oc-fg: 220 33% 12%;
+  --oc-muted: 215 17% 42%;
+  --oc-border: 210 24% 84%;
+  --oc-accent: 190 92% 36%;
+  --oc-accent-strong: 199 89% 48%;
+  --oc-glow: 35 95% 62%;
+  --oc-success: 156 72% 32%;
+  --oc-danger: 5 74% 52%;
+  --oc-shadow: 214 52% 10%;
+}
+
+.dark {
+  --oc-bg: 215 30% 8%;
+  --oc-bg-elevated: 217 28% 12%;
+  --oc-bg-panel: 217 25% 16%;
+  --oc-fg: 210 20% 96%;
+  --oc-muted: 213 15% 72%;
+  --oc-border: 216 19% 24%;
+  --oc-accent: 188 90% 48%;
+  --oc-accent-strong: 197 100% 63%;
+  --oc-glow: 33 92% 58%;
+  --oc-success: 156 68% 48%;
+  --oc-danger: 6 82% 63%;
+  --oc-shadow: 210 40% 4%;
+}
+
+html,
+body,
+#root {
+  background:
+    radial-gradient(circle at top left, hsla(var(--oc-glow), 0.14), transparent 22%),
+    radial-gradient(circle at top right, hsla(var(--oc-accent), 0.14), transparent 18%),
+    linear-gradient(180deg, hsla(var(--oc-bg), 1), hsla(var(--oc-bg), 0.96));
+  color: hsl(var(--oc-fg));
+}
+
+body {
+  font-family: var(--default-font-family);
+}
+
+.oc-main-shell {
+  background:
+    radial-gradient(circle at top right, hsla(var(--oc-accent-strong), 0.08), transparent 22%),
+    linear-gradient(180deg, transparent, hsla(var(--oc-bg-panel), 0.35));
+}
+
+.oc-sidebar-shell {
+  background:
+    linear-gradient(180deg, hsla(var(--oc-bg-elevated), 0.96), hsla(var(--oc-bg-panel), 0.95));
+  border-right: 1px solid hsla(var(--oc-border), 0.7);
+}
+
+.oc-brand-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.oc-brand-subtitle,
+.oc-sidebar-caption {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: hsl(var(--oc-muted));
+}
+
+.oc-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.oc-nav-item,
+.oc-link-card {
+  width: 100%;
+  border: 1px solid hsla(var(--oc-border), 0.7);
+  background: hsla(var(--oc-bg-elevated), 0.8);
+  border-radius: 18px;
+  box-shadow: 0 16px 28px -24px hsla(var(--oc-shadow), 0.45);
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.oc-nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1rem;
+  text-align: left;
+}
+
+.oc-nav-item:hover,
+.oc-link-card:hover {
+  transform: translateY(-1px);
+  border-color: hsla(var(--oc-accent), 0.55);
+  box-shadow: 0 18px 32px -24px hsla(var(--oc-shadow), 0.52);
+}
+
+.oc-nav-item.is-active {
+  background: linear-gradient(135deg, hsla(var(--oc-accent), 0.18), hsla(var(--oc-glow), 0.12));
+  border-color: hsla(var(--oc-accent), 0.75);
+}
+
+.oc-nav-item-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-weight: 600;
+}
+
+.oc-nav-pill {
+  font-size: 0.72rem;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  background: hsla(var(--oc-accent), 0.16);
+  color: hsl(var(--oc-fg));
+}
+
+.oc-page-header {
+  background: hsla(var(--oc-bg), 0.9);
+  backdrop-filter: blur(10px);
+}
+
+.oc-page-header-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.oc-page {
+  padding: 1.25rem;
+}
+
+.oc-shell-status {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1rem;
+  border-radius: 22px;
+  background:
+    linear-gradient(180deg, hsla(var(--oc-bg-elevated), 0.96), hsla(var(--oc-bg-panel), 0.94));
+  border: 1px solid hsla(var(--oc-border), 0.72);
+  box-shadow: 0 20px 40px -28px hsla(var(--oc-shadow), 0.48);
+}
+
+.oc-shell-status-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.oc-shell-status-label,
+.oc-runtime-label,
+.oc-link-card-label,
+.oc-traffic-band-item span {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: hsl(var(--oc-muted));
+}
+
+.oc-shell-status-value {
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.oc-chip-row,
+.oc-shell-traffic {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.oc-shell-traffic > div,
+.oc-traffic-band-item {
+  min-width: 0;
+  padding: 0.6rem 0.75rem;
+  border-radius: 16px;
+  background: hsla(var(--oc-bg-panel), 0.65);
+  border: 1px solid hsla(var(--oc-border), 0.56);
+}
+
+.oc-shell-traffic > div span,
+.oc-runtime-detail,
+.oc-note-row p,
+.oc-link-card-detail {
+  display: block;
+  color: hsl(var(--oc-muted));
+}
+
+.oc-hero,
+.oc-section {
+  background: hsla(var(--oc-bg-elevated), 0.82);
+  border: 1px solid hsla(var(--oc-border), 0.72);
+  border-radius: 26px;
+  box-shadow: 0 18px 48px -30px hsla(var(--oc-shadow), 0.45);
+}
+
+.oc-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.35rem;
+  margin-bottom: 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.oc-hero::after {
+  content: '';
+  position: absolute;
+  inset: auto -10% -35% auto;
+  width: 260px;
+  height: 260px;
+  border-radius: 999px;
+  background: radial-gradient(circle, hsla(var(--oc-accent-strong), 0.18), transparent 70%);
+  pointer-events: none;
+}
+
+.oc-kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: hsl(var(--oc-accent));
+}
+
+.oc-hero-title {
+  font-size: clamp(1.8rem, 2vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.oc-hero-description,
+.oc-section-description,
+.oc-link-card p {
+  color: hsl(var(--oc-muted));
+}
+
+.oc-hero-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.oc-stat-grid,
+.oc-grid,
+.oc-card-grid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.oc-stat-grid {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.oc-stat-card {
+  padding: 0.95rem 1rem;
+  border-radius: 20px;
+  background: hsla(var(--oc-bg-panel), 0.7);
+  border: 1px solid hsla(var(--oc-border), 0.65);
+  position: relative;
+  overflow: hidden;
+}
+
+.oc-stat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(180deg, hsl(var(--oc-accent)), hsl(var(--oc-glow)));
+}
+
+.oc-stat-label {
+  display: block;
+  font-size: 0.78rem;
+  color: hsl(var(--oc-muted));
+  margin-bottom: 0.35rem;
+}
+
+.oc-stat-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.oc-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.oc-runtime-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+.oc-runtime-card {
+  padding: 1rem 1.05rem;
+  border-radius: 22px;
+  border: 1px solid hsla(var(--oc-border), 0.72);
+  background: hsla(var(--oc-bg-elevated), 0.82);
+  box-shadow: 0 18px 40px -30px hsla(var(--oc-shadow), 0.4);
+}
+
+.oc-runtime-card.is-accent {
+  background: linear-gradient(135deg, hsla(var(--oc-accent), 0.18), hsla(var(--oc-bg-elevated), 0.86));
+}
+
+.oc-runtime-card.is-success {
+  background: linear-gradient(135deg, hsla(var(--oc-success), 0.18), hsla(var(--oc-bg-elevated), 0.86));
+}
+
+.oc-runtime-value {
+  display: block;
+  margin: 0.3rem 0 0.15rem;
+  font-size: 1.18rem;
+  font-weight: 750;
+}
+
+.oc-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.oc-section {
+  padding: 1.15rem;
+}
+
+.oc-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.oc-section-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.oc-card-grid {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.oc-link-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  text-align: left;
+}
+
+.oc-link-card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.oc-link-card-detail {
+  font-size: 0.82rem;
+}
+
+.oc-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.oc-dashboard-stack {
+  gap: 0.9rem;
+}
+
+.oc-note-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: 18px;
+  background: hsla(var(--oc-bg-panel), 0.55);
+  border: 1px solid hsla(var(--oc-border), 0.55);
+}
+
+.oc-note-row span {
+  font-weight: 600;
+}
+
+.oc-note-row p {
+  font-size: 0.84rem;
+  margin-top: 0.2rem;
+}
+
+.oc-traffic-band {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.oc-traffic-band-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.oc-traffic-band-item strong,
+.oc-shell-traffic strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 1024px) {
+  .oc-runtime-strip,
+  .oc-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .oc-page {
+    padding: 1rem;
+  }
+
+  .oc-note-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .oc-traffic-band {
+    align-items: stretch;
+  }
 }
 
 @keyframes progress-shrink {

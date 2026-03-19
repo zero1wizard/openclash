@@ -1,5 +1,7 @@
 import { Avatar, Button, Card, CardBody, Chip } from '@heroui/react'
 import BasePage from '@renderer/components/base/base-page'
+import PageHero from '@renderer/components/openclash/page-hero'
+import SectionCard from '@renderer/components/openclash/section-card'
 import { useAppConfig } from '@renderer/hooks/use-app-config'
 import {
   getImageDataURL,
@@ -127,6 +129,7 @@ const Proxies: React.FC = () => {
   const [delaying, setDelaying] = useState(Array(groups.length).fill(false))
   const [proxyDelaying, setProxyDelaying] = useState<Set<string>>(new Set())
   const [searchValue, setSearchValue] = useState(Array(groups.length).fill(''))
+  const totalNodes = groups.reduce((count, group) => count + group.all.length, 0)
 
   // searchValue 初始化
   useEffect(() => {
@@ -598,29 +601,51 @@ const Proxies: React.FC = () => {
         </>
       }
     >
-      {mode === 'direct' ? (
-        <div className="h-full w-full flex justify-center items-center">
-          <div className="flex flex-col items-center">
-            <MdDoubleArrow className="text-foreground-500 text-[100px]" />
-            <h2 className="text-foreground-500 text-[20px]">{t('proxies.mode.direct')}</h2>
-          </div>
-        </div>
-      ) : (
-        <div className="h-[calc(100vh-50px)]">
-          <GroupedVirtuoso
-            ref={virtuosoRef}
-            groupCounts={groupCounts}
-            defaultItemHeight={80}
-            increaseViewportBy={{ top: 150, bottom: 150 }}
-            overscan={200}
-            initialTopMostItemIndex={initialTopMostItemIndex}
-            rangeChanged={handleRangeChanged}
-            computeItemKey={(index, groupIndex) => `${groupIndex}-${index}`}
-            groupContent={renderGroupContent}
-            itemContent={renderItemContent}
-          />
-        </div>
-      )}
+      <div className="oc-page">
+        <PageHero
+          title={t('proxies.title')}
+          description={t('openclash.proxies.description')}
+          stats={[
+            { label: t('openclash.metrics.mode'), value: mode },
+            { label: t('openclash.metrics.groups'), value: groups.length },
+            { label: t('openclash.metrics.nodes'), value: totalNodes },
+            { label: t('openclash.metrics.layout'), value: proxyDisplayMode }
+          ]}
+        />
+        {mode === 'direct' ? (
+          <SectionCard
+            title={t('proxies.mode.direct')}
+            description={t('openclash.proxies.directDescription')}
+          >
+            <div className="h-full w-full flex justify-center items-center py-12">
+              <div className="flex flex-col items-center gap-3">
+                <MdDoubleArrow className="text-foreground-500 text-[100px]" />
+                <h2 className="text-foreground-500 text-[20px]">{t('proxies.mode.direct')}</h2>
+              </div>
+            </div>
+          </SectionCard>
+        ) : (
+          <SectionCard
+            title={t('openclash.proxies.groupsTitle')}
+            description={t('openclash.proxies.groupsDescription')}
+          >
+            <div className="h-[calc(100vh-280px)] min-h-[480px]">
+              <GroupedVirtuoso
+                ref={virtuosoRef}
+                groupCounts={groupCounts}
+                defaultItemHeight={80}
+                increaseViewportBy={{ top: 150, bottom: 150 }}
+                overscan={200}
+                initialTopMostItemIndex={initialTopMostItemIndex}
+                rangeChanged={handleRangeChanged}
+                computeItemKey={(index, groupIndex) => `${groupIndex}-${index}`}
+                groupContent={renderGroupContent}
+                itemContent={renderItemContent}
+              />
+            </div>
+          </SectionCard>
+        )}
+      </div>
     </BasePage>
   )
 }

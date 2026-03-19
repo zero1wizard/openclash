@@ -11,6 +11,8 @@ import {
   Tooltip
 } from '@heroui/react'
 import BasePage from '@renderer/components/base/base-page'
+import PageHero from '@renderer/components/openclash/page-hero'
+import SectionCard from '@renderer/components/openclash/section-card'
 import { toast } from '@renderer/components/base/toast'
 import ProfileItem from '@renderer/components/profiles/profile-item'
 import { useProfileConfig } from '@renderer/hooks/use-profile-config'
@@ -49,6 +51,9 @@ const Profiles: React.FC = () => {
   const { appConfig } = useAppConfig()
   const { useSubStore = true, useCustomSubStore = false, customSubStoreUrl = '' } = appConfig || {}
   const { current, items = [] } = profileConfig || {}
+  const currentItem = items.find((item) => item.id === current)
+  const remoteCount = items.filter((item) => item.type === 'remote').length
+  const localCount = items.length - remoteCount
   const navigate = useNavigate()
   const [sortedItems, setSortedItems] = useState(items)
   const [useProxy, setUseProxy] = useState(false)
@@ -257,41 +262,56 @@ const Profiles: React.FC = () => {
         </Button>
       }
     >
-      <div className="sticky profiles-sticky top-0 z-40 bg-background">
-        <div className="flex flex-col gap-2 p-2">
-          <div className="flex gap-2">
-            <Input
-              size="sm"
-              placeholder={t('profiles.input.placeholder')}
-              value={url}
-              onValueChange={setUrl}
-              onKeyUp={handleInputKeyUp}
-              className="flex-1"
-              endContent={
-                <>
-                  <Button
-                    size="md"
-                    isIconOnly
-                    variant="light"
-                    onPress={() => {
-                      navigator.clipboard.readText().then((text) => {
-                        setUrl(text)
-                      })
-                    }}
-                    className="mr-2"
-                  >
-                    <MdContentPaste className="text-lg" />
-                  </Button>
-                  <Checkbox
-                    className="whitespace-nowrap"
-                    checked={useProxy}
-                    onValueChange={setUseProxy}
-                  >
-                    {t('profiles.useProxy')}
-                  </Checkbox>
-                </>
-              }
-            />
+      <div className="oc-page">
+        <PageHero
+          title={t('profiles.title')}
+          description={t('openclash.profiles.description')}
+          stats={[
+            { label: t('openclash.metrics.activeProfile'), value: currentItem?.name || '-' },
+            { label: t('openclash.metrics.remoteProfiles'), value: remoteCount },
+            { label: t('openclash.metrics.localProfiles'), value: localCount },
+            { label: t('openclash.metrics.totalProfiles'), value: items.length }
+          ]}
+        />
+        <SectionCard
+          title={t('openclash.profiles.importTitle')}
+          description={t('openclash.profiles.importDescription')}
+          className="sticky profiles-sticky top-0 z-40"
+        >
+          <div className="flex flex-col gap-2">
+            <div className="flex gap-2 flex-wrap">
+              <Input
+                size="sm"
+                placeholder={t('profiles.input.placeholder')}
+                value={url}
+                onValueChange={setUrl}
+                onKeyUp={handleInputKeyUp}
+                className="flex-1 min-w-[260px]"
+                endContent={
+                  <>
+                    <Button
+                      size="md"
+                      isIconOnly
+                      variant="light"
+                      onPress={() => {
+                        navigator.clipboard.readText().then((text) => {
+                          setUrl(text)
+                        })
+                      }}
+                      className="mr-2"
+                    >
+                      <MdContentPaste className="text-lg" />
+                    </Button>
+                    <Checkbox
+                      className="whitespace-nowrap"
+                      checked={useProxy}
+                      onValueChange={setUseProxy}
+                    >
+                      {t('profiles.useProxy')}
+                    </Checkbox>
+                  </>
+                }
+              />
 
             <Tooltip content={t('profiles.editInfo.authToken')} placement="bottom">
               <Button
@@ -437,35 +457,41 @@ const Profiles: React.FC = () => {
               startContent={<span className="text-default-400 text-sm">🔑</span>}
             />
           )}
-        </div>
-        <Divider />
-      </div>
-      <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
-        <div
-          className={`${fileOver ? 'blur-sm' : ''} grid sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 m-2`}
+          </div>
+        </SectionCard>
+        <Divider className="my-5" />
+        <SectionCard
+          title={t('openclash.profiles.libraryTitle')}
+          description={t('openclash.profiles.libraryDescription')}
         >
-          <SortableContext
-            items={sortedItems.map((item) => {
-              return item.id
-            })}
-          >
-            {sortedItems.map((item) => (
-              <ProfileItem
-                key={item.id}
-                isCurrent={item.id === current}
-                addProfileItem={addProfileItem}
-                removeProfileItem={removeProfileItem}
-                mutateProfileConfig={mutateProfileConfig}
-                updateProfileItem={updateProfileItem}
-                info={item}
-                onPress={async () => {
-                  await changeCurrentProfile(item.id)
-                }}
-              />
-            ))}
-          </SortableContext>
-        </div>
-      </DndContext>
+          <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
+            <div
+              className={`${fileOver ? 'blur-sm' : ''} grid sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3`}
+            >
+              <SortableContext
+                items={sortedItems.map((item) => {
+                  return item.id
+                })}
+              >
+                {sortedItems.map((item) => (
+                  <ProfileItem
+                    key={item.id}
+                    isCurrent={item.id === current}
+                    addProfileItem={addProfileItem}
+                    removeProfileItem={removeProfileItem}
+                    mutateProfileConfig={mutateProfileConfig}
+                    updateProfileItem={updateProfileItem}
+                    info={item}
+                    onPress={async () => {
+                      await changeCurrentProfile(item.id)
+                    }}
+                  />
+                ))}
+              </SortableContext>
+            </div>
+          </DndContext>
+        </SectionCard>
+      </div>
     </BasePage>
   )
 }
