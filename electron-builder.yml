@@ -1,5 +1,5 @@
-appId: party.mihomo.app
-productName: Clash Party
+appId: io.openclash.app
+productName: OpenClash
 directories:
   buildResources: build
 files:
@@ -19,7 +19,7 @@ extraResources:
   - from: './extra/'
     to: ''
 protocols:
-  name: 'Clash Party URI Scheme'
+  name: 'OpenClash URI Scheme'
   schemes:
     - 'clash'
     - 'mihomo'
@@ -60,7 +60,7 @@ linux:
   icon: build/icon.png
   desktop:
     entry:
-      Name: Clash Party
+      Name: OpenClash
       GenericName: Proxy Client
       Comment: A GUI client based on Mihomo
       MimeType: 'x-scheme-handler/clash;x-scheme-handler/mihomo'

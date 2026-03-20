@@ -1,11 +1,11 @@
 {
   "name": "mihomo-party",
   "version": "1.9.2",
-  "description": "Clash Party",
+  "description": "OpenClash",
   "type": "module",
   "main": "./out/main/index.js",
   "author": "mihomo-party-org",
-  "homepage": "https://clashparty.org",
+  "homepage": "https://github.com/zero1wizard/openclash",
   "scripts": {
     "format": "prettier --write .",
     "lint": "eslint . --ext .js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix",

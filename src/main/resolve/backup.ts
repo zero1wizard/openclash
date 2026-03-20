@@ -104,7 +104,9 @@ export async function webdavBackup(): Promise<boolean> {
 
   if (webdavMaxBackups > 0) {
     try {
-      const files = await client.getDirectoryContents(webdavDir, { glob: '*.zip' })
+      const files = (await client.getDirectoryContents(webdavDir, { glob: '*.zip' })) as
+        | Array<{ basename: string }>
+        | { data: Array<{ basename: string }> }
       const fileList = Array.isArray(files) ? files : files.data
 
       const currentPlatformFiles = fileList.filter((file) => {
@@ -146,7 +148,9 @@ export async function webdavRestore(filename: string): Promise<void> {
 
 export async function listWebdavBackups(): Promise<string[]> {
   const { client, webdavDir } = await getWebDAVClient()
-  const files = await client.getDirectoryContents(webdavDir, { glob: '*.zip' })
+  const files = (await client.getDirectoryContents(webdavDir, { glob: '*.zip' })) as
+    | Array<{ basename: string }>
+    | { data: Array<{ basename: string }> }
   if (Array.isArray(files)) {
     return files.map((file) => file.basename)
   } else {

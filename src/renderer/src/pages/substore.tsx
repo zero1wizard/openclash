@@ -14,6 +14,8 @@ import React, { useEffect, useState } from 'react'
 import { HiExternalLink } from 'react-icons/hi'
 import { useTranslation } from 'react-i18next'
 import { IoMdCloudDownload } from 'react-icons/io'
+import PageHero from '@renderer/components/openclash/page-hero'
+import SectionCard from '@renderer/components/openclash/section-card'
 
 const SubStore: React.FC = () => {
   const { t } = useTranslation()
@@ -85,11 +87,30 @@ const SubStore: React.FC = () => {
           </div>
         }
       >
-        <iframe
-          className="w-full h-full"
-          allow="clipboard-write; clipboard-read"
-          src={`http://127.0.0.1:${frontendPort}?api=${useCustomSubStore ? customSubStoreUrl : `http://127.0.0.1:${backendPort}`}`}
-        />
+        <div className="oc-page">
+          <PageHero
+            title={t('substore.title')}
+            description={t('openclash.subscriptions.description')}
+            stats={[
+              { label: t('openclash.metrics.backend'), value: backendPort || '-' },
+              { label: t('openclash.metrics.frontend'), value: frontendPort },
+              {
+                label: t('openclash.metrics.mode'),
+                value: useCustomSubStore ? t('openclash.subscriptions.customBackend') : 'embedded'
+              }
+            ]}
+          />
+          <SectionCard
+            title={t('openclash.subscriptions.workspaceTitle')}
+            description={t('openclash.subscriptions.workspaceDescription')}
+          >
+            <iframe
+              className="w-full h-[calc(100vh-320px)] min-h-[520px] rounded-[24px]"
+              allow="clipboard-write; clipboard-read"
+              src={`http://127.0.0.1:${frontendPort}?api=${useCustomSubStore ? customSubStoreUrl : `http://127.0.0.1:${backendPort}`}`}
+            />
+          </SectionCard>
+        </div>
       </BasePage>
     </>
   )
